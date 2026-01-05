@@ -55,8 +55,17 @@
           >
         </div>
         <div class="flex items-center space-x-4">
-          <div class="w-10 h-10 flex items-center justify-center">
-            <i class="ri-search-line text-gray-600 ri-lg"></i>
+          <div class="flex items-center" id="search-container">
+            <input
+              type="text"
+              id="search-input"
+              class="w-0 opacity-0 transition-all duration-300 ease-in-out"
+              placeholder="Search..."
+            />
+            <i
+              id="search-icon"
+              class="ri-search-line text-gray-600 ri-lg cursor-pointer"
+            ></i>
           </div>
           <div class="w-10 h-10 flex items-center justify-center">
             <i class="ri-shopping-cart-line text-gray-600 ri-lg"></i>
@@ -1346,6 +1355,18 @@
               icon.classList.remove("rotate-180");
             }
           });
+        });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchIcon = document.getElementById("search-icon");
+        const searchInput = document.getElementById("search-input");
+
+        searchIcon.addEventListener("click", function () {
+          searchInput.classList.toggle("active");
+          searchInput.classList.toggle("w-0");
+          searchInput.classList.toggle("opacity-0");
         });
       });
     </script>
